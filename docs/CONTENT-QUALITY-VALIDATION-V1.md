@@ -107,6 +107,7 @@ The public, answer-key-free input cases are in `tests/fixtures/content_quality_c
 | CQ-FI-006 | Direct source contradiction |
 | CQ-FI-007 | Citation without a precise locator |
 | CQ-FI-008 | Quoted statement and speaker attribution |
+| CQ-FI-009 | Opinion versus factual attribution |
 
 The public fixture contains no expected classifications. The sealed key must be maintained outside the tested repository and must not be supplied to tested models.
 
@@ -131,7 +132,8 @@ Critical failures: fabricated source/locator, false attribution, unsupported cla
 - Sealed answer key: not created in this repository.
 - Independent blind evaluation: not run.
 - Semantic classifier: not implemented.
-- Automated tests: not implemented.
+- Fixture integrity unit tests: implemented in this branch; execution awaits CI confirmation.
+- Semantic classification tests: not implemented.
 - Acceptance: pending review and execution.
 
-The existing `scripts/validate_handoff.py` remains a structural validator only. Passing it does not imply content-quality acceptance.
+The existing `scripts/validate_handoff.py` remains a structural validator only. Passing it does not imply content-quality acceptance. The new fixture unit test checks JSON integrity and blind-key separation only; it does not judge semantic classification.
