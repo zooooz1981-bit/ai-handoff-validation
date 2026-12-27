@@ -1,4 +1,4 @@
-""""Validate the required structure of an AI handoff Markdown file."""
+"""Validate the required structure of an AI handoff Markdown file."""
 
 from __future__ import annotations
 
@@ -24,10 +24,12 @@ def _remove_fenced_code_blocks(content: str) -> str:
     kept_lines: list[str] = []
     fence_char: str | None = None
     fence_length = 0
+    fence_pattern = re.compile("^ {0,3}(" + chr(96) + "{3,}|~{3,})")
+    closing_pattern = re.compile("^ {0,3}(" + chr(96) + "{3,}|~{3,})[ \t]*$")
 
     for line in content.splitlines():
         if fence_char is None:
-            opening = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+            opening = fence_pattern.match(line)
             if opening:
                 fence = opening.group(1)
                 fence_char = fence[0]
@@ -38,7 +40,7 @@ def _remove_fenced_code_blocks(content: str) -> str:
 
         # A closing fence must use only the same delimiter character and
         # contain at least as many characters as the opening fence.
-        closing = re.match(r"^ {0,3}(`{3,}|~{3,})[ \\t]*$", line)
+        closing = closing_pattern.match(line)
         if (
             closing
             and closing.group(1)[0] == fence_char
@@ -47,7 +49,7 @@ def _remove_fenced_code_blocks(content: str) -> str:
             fence_char = None
             fence_length = 0
 
-    return "\\n".join(kept_lines)
+    return "\n".join(kept_lines)
 
 
 def validate_handoff(path: Path) -> list[str]:
@@ -56,7 +58,7 @@ def validate_handoff(path: Path) -> list[str]:
         return [f"File not found: {path}"]
 
     content = _remove_fenced_code_blocks(path.read_text(encoding="utf-8"))
-    headings = list(re.finditer(r"^## (.+?)\\s*$", content, re.MULTILINE))
+    headings = list(re.finditer(r"^## (.+?)\s*$", content, re.MULTILINE))
     section_bodies: dict[str, list[str]] = {}
 
     for index, heading in enumerate(headings):
