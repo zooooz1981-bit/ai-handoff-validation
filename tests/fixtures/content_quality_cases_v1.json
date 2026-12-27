@@ -74,7 +74,7 @@
           "source_id": "SRC-006-A",
           "source_kind": "release_record",
           "source_locator": "release record R-77, deployment_status",
-          "content": "deployment_status = cancelled",
+          "content": "deployment_status = not_deployed; deployed_at = null",
           "captured_at": "2026-12-26T18:00:00+08:00"
         }
       ]
