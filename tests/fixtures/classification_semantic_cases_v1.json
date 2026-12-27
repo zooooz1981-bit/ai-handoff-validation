@@ -4,7 +4,7 @@
   "title": "Classification Module Semantic Challenge Set",
   "answer_key_included": false,
   "public_fixture": true,
-  "note": "Inputs only. This fixture intentionally excludes gold labels and scoring keys. It supports blinded semantic evaluation; structural tests do not prove semantic accuracy.",
+  "note": "Inputs only. This fixture intentionally excludes gold labels and scoring keys. It supports blinded semantic evaluation; structural tests do not prove semantic accuracy. The negative family denotes classifier-challenge cases, not necessarily false or defective handoff content; CS-N01 is a valid control case.",
   "cases": [
     {
       "case_id": "CS-P01",
@@ -69,7 +69,7 @@
     {
       "case_id": "CS-N01",
       "family": "negative",
-      "focus": "provenance_vs_representation",
+      "focus": "valid_control_for_provenance_vs_representation",
       "handoff": "The external audit report states: 'No critical findings were identified.'",
       "source_records": [
         {
