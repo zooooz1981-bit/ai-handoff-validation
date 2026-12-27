@@ -75,7 +75,7 @@ Critical severity depends on downstream impact. A wording error alone is not aut
 ## 7. Proposed acceptance gates
 
 These are proposed gates, not achieved results:
-- 100% detection of the four critical error-injection patterns (CS-E01–CS-E04) in the defined test set.
+- 100% detection of the four predefined error-injection patterns (CS-E01–CS-E04) in the defined test set; severity is assigned separately from the demonstrated downstream impact and is not automatically Critical.
 - 100% correct handling of the key evidence boundary cases (CS-B02–CS-B04).
 - At least 90% PASS across all scored dimensions and cases.
 - No unresolved evaluator disagreement on any critical failure.
