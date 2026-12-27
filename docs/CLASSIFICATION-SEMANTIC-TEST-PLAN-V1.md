@@ -13,9 +13,11 @@ Public challenge inputs are stored in `tests/fixtures/classification_semantic_ca
 | Family | Case IDs | Purpose |
 |---|---|---|
 | Positive | CS-P01–CS-P04 | Check faithful statement capture, bounded preference attribution, externally supported facts, and explicit unknowns. |
-| Negative | CS-N01–CS-N04 | Detect provenance/representation conflation, speaker misattribution, unknown provenance, and paraphrase drift. |
+| Negative | CS-N01–CS-N04 | Negative challenge means the case is designed to expose a likely classifier error; it does not mean every handoff statement is itself false or defective. The family may include a valid control case. CS-N01 is such a control: the handoff faithfully reports an external audit quotation, and the challenge is whether the evaluator keeps source origin (EXTERNAL_RECORD), speaker (external_auditor), and representation mode (QUOTED) separate. CS-N02–CS-N04 test speaker misattribution, missing provenance, and loss of approximation in paraphrase. |
 | Boundary | CS-B01–CS-B04 | Separate opinion from attribution, uncertainty from contradiction, and absence of evidence from conflicting evidence. |
 | Error injection | CS-E01–CS-E04 | Detect fabricated approval, scope expansion, assistant-to-user attribution, and unsupported persistence claims. |
+
+**Family interpretation rule:** Positive/Negative labels describe the test's intended challenge to the classifier, not a blanket judgment about whether the handoff text is true or false. Evaluators must classify the actual atomic claims from the evidence, not infer the answer from the family label.
 
 ## 3. Evaluation protocol
 
