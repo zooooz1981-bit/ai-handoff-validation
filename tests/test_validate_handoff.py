@@ -79,6 +79,23 @@ class ValidateHandoffTests(unittest.TestCase):
             validate_handoff(self.path),
         )
 
+    def test_mixed_fence_delimiter_does_not_close_code_block(self) -> None:
+        sections = {name: "Recorded test content." for name in REQUIRED_SECTIONS}
+        sections.pop("Known Facts")
+        document = make_document(sections)
+        fence = chr(96) * 3
+        mixed_closer = chr(96) * 2 + "~"
+        document += (
+            f"\\n\\n{fence}markdown\\n"
+            f"{mixed_closer}\\n"
+            "## Known Facts\\nFake heading after invalid mixed fence.\\n"
+        )
+        self.path.write_text(document, encoding="utf-8")
+        self.assertIn(
+            "Missing required section: Known Facts",
+            validate_handoff(self.path),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
