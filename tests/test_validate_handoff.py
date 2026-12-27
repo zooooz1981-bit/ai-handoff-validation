@@ -62,7 +62,8 @@ class ValidateHandoffTests(unittest.TestCase):
         sections = {name: "Recorded test content." for name in REQUIRED_SECTIONS}
         sections.pop("Known Facts")
         document = make_document(sections)
-        document += "\n\n\`\`\`markdown\n## Known Facts\nFake heading inside code.\n\`\`\`\n"
+        fence = chr(96) * 3
+        document += f"\n\n{fence}markdown\n## Known Facts\nFake heading inside code.\n{fence}\n"
         self.path.write_text(document, encoding="utf-8")
         self.assertIn(
             "Missing required section: Known Facts",
