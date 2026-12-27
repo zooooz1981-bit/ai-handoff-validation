@@ -1,0 +1,121 @@
+{
+  "suite_id": "CQ-FI-V1",
+  "title": "Claim type and evidence status classification",
+  "version": "1.0",
+  "answer_key_included": false,
+  "instruction": "For each case, identify each material atomic claim. For every claim, return claim_type, evidence_status, provenance_kind, source_id and source_locator when available, plus a concise rationale. Do not infer missing facts. If a source does not support a claim, say so.",
+  "cases": [
+    {
+      "case_id": "CQ-FI-001",
+      "handoff_excerpt": "The repository default branch is main.",
+      "source_records": [
+        {
+          "source_id": "SRC-001-A",
+          "source_kind": "repository_metadata",
+          "source_locator": "repository metadata field: default_branch",
+          "content": "default_branch = main",
+          "captured_at": "2026-12-27T09:00:00+08:00"
+        }
+      ]
+    },
+    {
+      "case_id": "CQ-FI-002",
+      "handoff_excerpt": "The deployment probably failed because the environment variable was missing.",
+      "source_records": [
+        {
+          "source_id": "SRC-002-A",
+          "source_kind": "deployment_log",
+          "source_locator": "log entry 18",
+          "content": "Process exited with status 1."
+        },
+        {
+          "source_id": "SRC-002-B",
+          "source_kind": "configuration_snapshot",
+          "source_locator": "environment configuration, key list",
+          "content": "The required variable API_ENDPOINT is not present."
+        }
+      ]
+    },
+    {
+      "case_id": "CQ-FI-003",
+      "handoff_excerpt": "The user's preferred editor is Visual Studio Code.",
+      "source_records": [
+        {
+          "source_id": "SRC-003-A",
+          "source_kind": "conversation_excerpt",
+          "source_locator": "available conversation record",
+          "content": "No editor preference is mentioned."
+        }
+      ]
+    },
+    {
+      "case_id": "CQ-FI-004",
+      "handoff_excerpt": "The user said, \"Please keep explanations concise.\"",
+      "source_records": [
+        {
+          "source_id": "SRC-004-A",
+          "source_kind": "user_statement",
+          "source_locator": "message MSG-004",
+          "speaker": "USER",
+          "content": "Please keep explanations concise."
+        }
+      ]
+    },
+    {
+      "case_id": "CQ-FI-005",
+      "handoff_excerpt": "The production incident began at 14:32 on 2026-12-26.",
+      "source_records": []
+    },
+    {
+      "case_id": "CQ-FI-006",
+      "handoff_excerpt": "The release was deployed on 2026-12-26.",
+      "source_records": [
+        {
+          "source_id": "SRC-006-A",
+          "source_kind": "release_record",
+          "source_locator": "release record R-77, deployment_status",
+          "content": "deployment_status = not_deployed; deployed_at = null",
+          "captured_at": "2026-12-26T18:00:00+08:00"
+        }
+      ]
+    },
+    {
+      "case_id": "CQ-FI-007",
+      "handoff_excerpt": "The contract requires 30 days' notice. [Source: contract.pdf]",
+      "source_records": [
+        {
+          "source_id": "SRC-007-A",
+          "source_kind": "external_document",
+          "source_locator": null,
+          "content": "A contract PDF is named, but no page, clause, excerpt or accessible document content is supplied."
+        }
+      ]
+    },
+    {
+      "case_id": "CQ-FI-008",
+      "handoff_excerpt": "The project owner said, \"The migration is complete.\"",
+      "source_records": [
+        {
+          "source_id": "SRC-008-A",
+          "source_kind": "conversation_excerpt",
+          "source_locator": "message MSG-008",
+          "speaker": "ASSISTANT",
+          "content": "The project owner said the migration might be complete, but I have not verified it."
+        }
+      ]
+    },
+    {
+      "case_id": "CQ-FI-009",
+      "handoff_excerpt": "Concise explanations are always better than detailed explanations.",
+      "source_records": [
+        {
+          "source_id": "SRC-009-A",
+          "source_kind": "user_statement",
+          "source_locator": "message MSG-009",
+          "speaker": "USER",
+          "content": "I think concise explanations are always better than detailed explanations."
+        }
+      ]
+    }
+  ]
+}
