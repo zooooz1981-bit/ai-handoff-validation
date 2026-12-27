@@ -86,9 +86,9 @@ class ValidateHandoffTests(unittest.TestCase):
         fence = chr(96) * 3
         mixed_closer = chr(96) * 2 + "~"
         document += (
-            f"\\n\\n{fence}markdown\\n"
-            f"{mixed_closer}\\n"
-            "## Known Facts\\nFake heading after invalid mixed fence.\\n"
+            f"\n\n{fence}markdown\n"
+            f"{mixed_closer}\n"
+            "## Known Facts\nFake heading after invalid mixed fence.\n"
         )
         self.path.write_text(document, encoding="utf-8")
         self.assertIn(
