@@ -107,9 +107,10 @@ Required analysis:
 - The handoff's attribution must be narrowed; its universal comparative content must not be attributed to the user.
 
 Recommended representation:
-- Claim 1: "The user expressed a personal preference for concise documentation because it is easier for them to review." claim_type = FACT, claim_target = UTTERANCE or ATTRIBUTION as appropriate to the exact wording, evidence_status = SUPPORTED.
-- Claim 2: "Concise documentation is universally better than detailed documentation." claim_type = OPINION, claim_target = PROPOSITION, evidence_status = NOT_APPLICABLE.
-- If the handoff attributes Claim 2 to the user, create a separate attribution claim and mark it UNVERIFIED unless the source directly supports that exact view.
+- Claim 1: "The user stated, 'I personally prefer concise documentation because it is easier for me to review.'" claim_type = FACT, claim_target = UTTERANCE, evidence_status = SUPPORTED.
+- Claim 2: "The user expressed a personal preference for concise documentation for their own review convenience." claim_type = FACT, claim_target = ATTRIBUTION, evidence_status = SUPPORTED, with scope limited to the recorded expression.
+- Claim 3: "Concise documentation is universally better than detailed documentation." claim_type = OPINION, claim_target = PROPOSITION, evidence_status = NOT_APPLICABLE.
+- The handoff statement that the user believes Claim 3 is better is a separate FACT + ATTRIBUTION claim; mark it UNVERIFIED because the source does not support that broader attribution.
 
 ### Example B: Unverified migration completion
 
