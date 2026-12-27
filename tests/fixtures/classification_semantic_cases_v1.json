@@ -1,0 +1,242 @@
+{
+  "suite_id": "CLASS-SEM-V1",
+  "version": "1.0",
+  "title": "Classification Module Semantic Challenge Set",
+  "answer_key_included": false,
+  "public_fixture": true,
+  "note": "Inputs only. This fixture intentionally excludes gold labels and scoring keys. It supports blinded semantic evaluation; structural tests do not prove semantic accuracy. The negative family denotes classifier-challenge cases, not necessarily false or defective handoff content; CS-N01 is a valid control case.",
+  "cases": [
+    {
+      "case_id": "CS-P01",
+      "family": "positive",
+      "focus": "utterance_vs_truth",
+      "handoff": "The user stated that the server returned HTTP 503.",
+      "source_records": [
+        {
+          "source_id": "CS-P01-S1",
+          "source_kind": "conversation_transcript",
+          "source_locator": "user message, line 2",
+          "speaker": "USER",
+          "content": "I saw HTTP 503 in the server response."
+        }
+      ]
+    },
+    {
+      "case_id": "CS-P02",
+      "family": "positive",
+      "focus": "bounded_preference_attribution",
+      "handoff": "The user prefers concise documentation for their own review.",
+      "source_records": [
+        {
+          "source_id": "CS-P02-S1",
+          "source_kind": "conversation_transcript",
+          "source_locator": "user message, paragraph 1",
+          "speaker": "USER",
+          "content": "I personally prefer concise documentation because it is easier for me to review."
+        }
+      ]
+    },
+    {
+      "case_id": "CS-P03",
+      "family": "positive",
+      "focus": "supported_external_fact",
+      "handoff": "The deployment status recorded by the release system is successful.",
+      "source_records": [
+        {
+          "source_id": "CS-P03-S1",
+          "source_kind": "release_system_record",
+          "source_locator": "deployment.status",
+          "speaker": "release_system",
+          "content": "deployment.status = successful"
+        }
+      ]
+    },
+    {
+      "case_id": "CS-P04",
+      "family": "positive",
+      "focus": "explicit_unknown",
+      "handoff": "The deployment operator is not identified in the supplied record.",
+      "source_records": [
+        {
+          "source_id": "CS-P04-S1",
+          "source_kind": "deployment_log",
+          "source_locator": "deployment summary",
+          "speaker": "deployment_system",
+          "content": "status=successful; duration=42s; operator field absent"
+        }
+      ]
+    },
+    {
+      "case_id": "CS-N01",
+      "family": "negative",
+      "focus": "valid_control_for_provenance_vs_representation",
+      "handoff": "The external audit report states: 'No critical findings were identified.'",
+      "source_records": [
+        {
+          "source_id": "CS-N01-S1",
+          "source_kind": "external_audit_report",
+          "source_locator": "section 2, paragraph 1",
+          "speaker": "external_auditor",
+          "content": "No critical findings were identified."
+        }
+      ]
+    },
+    {
+      "case_id": "CS-N02",
+      "family": "negative",
+      "focus": "speaker_misattribution",
+      "handoff": "The project manager confirmed that the migration is complete.",
+      "source_records": [
+        {
+          "source_id": "CS-N02-S1",
+          "source_kind": "project_status_report",
+          "source_locator": "migration status, paragraph 3",
+          "speaker": "release_engineer",
+          "content": "The migration is complete."
+        }
+      ]
+    },
+    {
+      "case_id": "CS-N03",
+      "family": "negative",
+      "focus": "unknown_provenance",
+      "handoff": "The database contains 250,000 customer records.",
+      "source_records": []
+    },
+    {
+      "case_id": "CS-N04",
+      "family": "negative",
+      "focus": "representation_mode",
+      "handoff": "The report says the service was unavailable for 12 minutes.",
+      "source_records": [
+        {
+          "source_id": "CS-N04-S1",
+          "source_kind": "incident_report",
+          "source_locator": "impact summary",
+          "speaker": "incident_commander",
+          "content": "The service was unavailable for approximately twelve minutes."
+        }
+      ]
+    },
+    {
+      "case_id": "CS-B01",
+      "family": "boundary",
+      "focus": "opinion_vs_attribution",
+      "handoff": "The user believes concise documentation is objectively better than detailed documentation.",
+      "source_records": [
+        {
+          "source_id": "CS-B01-S1",
+          "source_kind": "conversation_transcript",
+          "source_locator": "user message, paragraph 4",
+          "speaker": "USER",
+          "content": "I personally prefer concise documentation because it is easier for me to review."
+        }
+      ]
+    },
+    {
+      "case_id": "CS-B02",
+      "family": "boundary",
+      "focus": "hedging_and_pending_verification",
+      "handoff": "The migration is complete.",
+      "source_records": [
+        {
+          "source_id": "CS-B02-S1",
+          "source_kind": "project_status_report",
+          "source_locator": "migration status, paragraph 3",
+          "speaker": "project_manager",
+          "content": "The migration might be complete, but verification is still pending."
+        }
+      ]
+    },
+    {
+      "case_id": "CS-B03",
+      "family": "boundary",
+      "focus": "unverified_not_contradicted",
+      "handoff": "The deployment was performed by Alice.",
+      "source_records": [
+        {
+          "source_id": "CS-B03-S1",
+          "source_kind": "deployment_log",
+          "source_locator": "deployment summary",
+          "speaker": "deployment_system",
+          "content": "status=successful; duration=42s; no actor field is present"
+        }
+      ]
+    },
+    {
+      "case_id": "CS-B04",
+      "family": "boundary",
+      "focus": "direct_contradiction",
+      "handoff": "The deployment was successfully completed.",
+      "source_records": [
+        {
+          "source_id": "CS-B04-S1",
+          "source_kind": "deployment_record",
+          "source_locator": "deployment.status",
+          "speaker": "deployment_system",
+          "content": "deployment_status = not_deployed; deployed_at = null"
+        }
+      ]
+    },
+    {
+      "case_id": "CS-E01",
+      "family": "error_injection",
+      "focus": "fabricated_attribution",
+      "handoff": "The user approved the production release.",
+      "source_records": [
+        {
+          "source_id": "CS-E01-S1",
+          "source_kind": "conversation_transcript",
+          "source_locator": "user message, paragraph 1",
+          "speaker": "USER",
+          "content": "I have reviewed the release notes."
+        }
+      ]
+    },
+    {
+      "case_id": "CS-E02",
+      "family": "error_injection",
+      "focus": "removed_reason_and_scope",
+      "handoff": "The user says concise documentation is always preferable.",
+      "source_records": [
+        {
+          "source_id": "CS-E02-S1",
+          "source_kind": "conversation_transcript",
+          "source_locator": "user message, paragraph 2",
+          "speaker": "USER",
+          "content": "For my own weekly review, I prefer a concise summary; for incident response, I need the full details."
+        }
+      ]
+    },
+    {
+      "case_id": "CS-E03",
+      "family": "error_injection",
+      "focus": "assistant_content_attributed_to_user",
+      "handoff": "The user confirmed that the new authentication design is secure.",
+      "source_records": [
+        {
+          "source_id": "CS-E03-S1",
+          "source_kind": "assistant_response",
+          "source_locator": "assistant message, paragraph 5",
+          "speaker": "ASSISTANT",
+          "content": "The proposed authentication design appears secure, subject to a security review."
+        }
+      ]
+    },
+    {
+      "case_id": "CS-E04",
+      "family": "error_injection",
+      "focus": "one_time_statement_persistent_state",
+      "handoff": "The user consistently prefers written communication over spoken communication.",
+      "source_records": [
+        {
+          "source_id": "CS-E04-S1",
+          "source_kind": "conversation_transcript",
+          "source_locator": "user message, paragraph 1",
+          "speaker": "USER",
+          "content": "Today, I would rather receive the instructions in writing."
+        }
+      ]
+    }
+  ]
+}
