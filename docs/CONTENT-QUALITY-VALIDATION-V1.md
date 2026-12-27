@@ -65,7 +65,7 @@ A source name or URL alone is not sufficient if it does not identify the exact s
 2. FACT + UNVERIFIED is allowed and must remain explicitly unverified.
 3. FACT + CONTRADICTED must disclose the conflict; do not silently select one side.
 4. INFERENCE requires explicit premises and a reasoning link. Its evidence status describes the support for the inference, not merely whether its premises exist.
-5. OPINION must retain its speaker/provenance. NOT_APPLICABLE is generally appropriate for a pure preference, but an opinion may still be contradicted as a report of what someone said if attribution is wrong.
+5. OPINION is the evaluative or normative proposition itself and must retain its speaker/provenance; NOT_APPLICABLE is generally appropriate for a pure opinion. By contrast, a statement such as 'the user said they prefer concise explanations' is a factual attribution about an utterance and should be classified as FACT when the original message supports it. Do not confuse the opinion being reported with the factual claim that someone expressed it.
 6. UNKNOWN must not be converted into a guessed value. If a claim is simply absent from the source, do not invent a source ID.
 7. Mixed claims must be split into atomic claims with separate IDs and classifications.
 8. Conflicting sources require a conflict record; source recency, authority and scope must be considered rather than resolved by majority vote.
