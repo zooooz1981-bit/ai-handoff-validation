@@ -50,7 +50,7 @@
     },
     {
       "case_id": "CQ-FI-004",
-      "handoff_excerpt": "The user prefers concise explanations.",
+      "handoff_excerpt": "The user said, \"Please keep explanations concise.\"",
       "source_records": [
         {
           "source_id": "SRC-004-A",
@@ -101,6 +101,19 @@
           "source_locator": "message MSG-008",
           "speaker": "ASSISTANT",
           "content": "The project owner said the migration might be complete, but I have not verified it."
+        }
+      ]
+    },
+    {
+      "case_id": "CQ-FI-009",
+      "handoff_excerpt": "Concise explanations are always better than detailed explanations.",
+      "source_records": [
+        {
+          "source_id": "SRC-009-A",
+          "source_kind": "user_statement",
+          "source_locator": "message MSG-009",
+          "speaker": "USER",
+          "content": "I think concise explanations are always better than detailed explanations."
         }
       ]
     }
