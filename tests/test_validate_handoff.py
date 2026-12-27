@@ -6,7 +6,9 @@ from scripts.validate_handoff import REQUIRED_SECTIONS, validate_handoff
 
 
 def make_document(sections: dict[str, str] | None = None) -> str:
-    values = sections or {name: "Recorded test content." for name in REQUIRED_SECTIONS}
+    values = sections if sections is not None else {
+        name: "Recorded test content." for name in REQUIRED_SECTIONS
+    }
     return "# AI Handoff Record\n\n" + "\n\n".join(
         f"## {name}\n\n{values[name]}" for name in values
     ) + "\n"
@@ -42,10 +44,39 @@ class ValidateHandoffTests(unittest.TestCase):
             validate_handoff(self.path),
         )
 
+    def test_whitespace_only_section_fails(self) -> None:
+        sections = {name: "Recorded test content." for name in REQUIRED_SECTIONS}
+        sections["Next Steps"] = "   \n   "
+        self.path.write_text(make_document(sections), encoding="utf-8")
+        self.assertIn(
+            "Empty required section: Next Steps",
+            validate_handoff(self.path),
+        )
+
     def test_missing_file_fails(self) -> None:
         errors = validate_handoff(self.path)
         self.assertEqual(len(errors), 1)
         self.assertTrue(errors[0].startswith("File not found:"))
+
+    def test_heading_inside_fenced_code_is_ignored(self) -> None:
+        sections = {name: "Recorded test content." for name in REQUIRED_SECTIONS}
+        sections.pop("Known Facts")
+        document = make_document(sections)
+        document += "\n\n\`\`\`markdown\n## Known Facts\nFake heading inside code.\n\`\`\`\n"
+        self.path.write_text(document, encoding="utf-8")
+        self.assertIn(
+            "Missing required section: Known Facts",
+            validate_handoff(self.path),
+        )
+
+    def test_duplicate_required_section_fails(self) -> None:
+        document = make_document()
+        document += "\n\n## Objective\n\nDuplicate objective content.\n"
+        self.path.write_text(document, encoding="utf-8")
+        self.assertIn(
+            "Duplicate required section: Objective",
+            validate_handoff(self.path),
+        )
 
 
 if __name__ == "__main__":
