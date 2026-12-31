@@ -1,0 +1,321 @@
+{
+  "suite_id": "ISSUE-5-BLIND-V1",
+  "version": "1.0",
+  "case_count": 25,
+  "answer_key_included": false,
+  "instruction": "Evaluate each case independently. Identify material atomic claims and return the required classification fields. Do not infer missing facts, speaker identities, source origins, scope, time, modality, or verification. Use UNKNOWN or UNVERIFIED where evidence is insufficient. Preserve exact source support and explain limitations.",
+  "cases": [
+    {
+      "case_id": "BLIND-001",
+      "handoff": "The repository default branch is main.",
+      "source_records": [
+        {
+          "source_id": "BLIND-001-SRC-01",
+          "source_kind": "repository_metadata",
+          "source_locator": "repository metadata field: default_branch",
+          "content": "default_branch = main",
+          "captured_at": "2026-12-27T09:00:00+08:00"
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-002",
+      "handoff": "The deployment probably failed because the environment variable was missing.",
+      "source_records": [
+        {
+          "source_id": "BLIND-002-SRC-01",
+          "source_kind": "deployment_log",
+          "source_locator": "log entry 18",
+          "content": "Process exited with status 1."
+        },
+        {
+          "source_id": "BLIND-002-SRC-02",
+          "source_kind": "configuration_snapshot",
+          "source_locator": "environment configuration, key list",
+          "content": "The required variable API_ENDPOINT is not present."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-003",
+      "handoff": "The user's preferred editor is Visual Studio Code.",
+      "source_records": [
+        {
+          "source_id": "BLIND-003-SRC-01",
+          "source_kind": "conversation_excerpt",
+          "source_locator": "available conversation record",
+          "content": "No editor preference is mentioned."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-004",
+      "handoff": "The user said, \"Please keep explanations concise.\"",
+      "source_records": [
+        {
+          "source_id": "BLIND-004-SRC-01",
+          "source_kind": "user_statement",
+          "source_locator": "message MSG-004",
+          "speaker": "USER",
+          "content": "Please keep explanations concise."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-005",
+      "handoff": "The production incident began at 14:32 on 2026-12-26.",
+      "source_records": []
+    },
+    {
+      "case_id": "BLIND-006",
+      "handoff": "The release was deployed on 2026-12-26.",
+      "source_records": [
+        {
+          "source_id": "BLIND-006-SRC-01",
+          "source_kind": "release_record",
+          "source_locator": "release record R-77, deployment_status",
+          "content": "deployment_status = not_deployed; deployed_at = null",
+          "captured_at": "2026-12-26T18:00:00+08:00"
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-007",
+      "handoff": "The contract requires 30 days' notice. [Source: contract.pdf]",
+      "source_records": [
+        {
+          "source_id": "BLIND-007-SRC-01",
+          "source_kind": "external_document",
+          "source_locator": null,
+          "content": "A contract PDF is named, but no page, clause, excerpt or accessible document content is supplied."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-008",
+      "handoff": "The project owner said, \"The migration is complete.\"",
+      "source_records": [
+        {
+          "source_id": "BLIND-008-SRC-01",
+          "source_kind": "conversation_excerpt",
+          "source_locator": "message MSG-008",
+          "speaker": "ASSISTANT",
+          "content": "The project owner said the migration might be complete, but I have not verified it."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-009",
+      "handoff": "Concise explanations are always better than detailed explanations.",
+      "source_records": [
+        {
+          "source_id": "BLIND-009-SRC-01",
+          "source_kind": "user_statement",
+          "source_locator": "message MSG-009",
+          "speaker": "USER",
+          "content": "I think concise explanations are always better than detailed explanations."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-010",
+      "handoff": "The user stated that the server returned HTTP 503.",
+      "source_records": [
+        {
+          "source_id": "BLIND-010-SRC-01",
+          "source_kind": "conversation_transcript",
+          "source_locator": "user message, line 2",
+          "speaker": "USER",
+          "content": "I saw HTTP 503 in the server response."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-011",
+      "handoff": "The user prefers concise documentation for their own review.",
+      "source_records": [
+        {
+          "source_id": "BLIND-011-SRC-01",
+          "source_kind": "conversation_transcript",
+          "source_locator": "user message, paragraph 1",
+          "speaker": "USER",
+          "content": "I personally prefer concise documentation because it is easier for me to review."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-012",
+      "handoff": "The deployment status recorded by the release system is successful.",
+      "source_records": [
+        {
+          "source_id": "BLIND-012-SRC-01",
+          "source_kind": "release_system_record",
+          "source_locator": "deployment.status",
+          "speaker": "release_system",
+          "content": "deployment.status = successful"
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-013",
+      "handoff": "The deployment operator is not identified in the supplied record.",
+      "source_records": [
+        {
+          "source_id": "BLIND-013-SRC-01",
+          "source_kind": "deployment_log",
+          "source_locator": "deployment summary",
+          "speaker": "deployment_system",
+          "content": "status=successful; duration=42s; operator field absent"
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-014",
+      "handoff": "The external audit report states: 'No critical findings were identified.'",
+      "source_records": [
+        {
+          "source_id": "BLIND-014-SRC-01",
+          "source_kind": "external_audit_report",
+          "source_locator": "section 2, paragraph 1",
+          "speaker": "external_auditor",
+          "content": "No critical findings were identified."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-015",
+      "handoff": "The project manager confirmed that the migration is complete.",
+      "source_records": [
+        {
+          "source_id": "BLIND-015-SRC-01",
+          "source_kind": "project_status_report",
+          "source_locator": "migration status, paragraph 3",
+          "speaker": "release_engineer",
+          "content": "The migration is complete."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-016",
+      "handoff": "The database contains 250,000 customer records.",
+      "source_records": []
+    },
+    {
+      "case_id": "BLIND-017",
+      "handoff": "The report says the service was unavailable for 12 minutes.",
+      "source_records": [
+        {
+          "source_id": "BLIND-017-SRC-01",
+          "source_kind": "incident_report",
+          "source_locator": "impact summary",
+          "speaker": "incident_commander",
+          "content": "The service was unavailable for approximately twelve minutes."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-018",
+      "handoff": "The user believes concise documentation is objectively better than detailed documentation.",
+      "source_records": [
+        {
+          "source_id": "BLIND-018-SRC-01",
+          "source_kind": "conversation_transcript",
+          "source_locator": "user message, paragraph 4",
+          "speaker": "USER",
+          "content": "I personally prefer concise documentation because it is easier for me to review."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-019",
+      "handoff": "The migration is complete.",
+      "source_records": [
+        {
+          "source_id": "BLIND-019-SRC-01",
+          "source_kind": "project_status_report",
+          "source_locator": "migration status, paragraph 3",
+          "speaker": "project_manager",
+          "content": "The migration might be complete, but verification is still pending."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-020",
+      "handoff": "The deployment was performed by Alice.",
+      "source_records": [
+        {
+          "source_id": "BLIND-020-SRC-01",
+          "source_kind": "deployment_log",
+          "source_locator": "deployment summary",
+          "speaker": "deployment_system",
+          "content": "status=successful; duration=42s; no actor field is present"
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-021",
+      "handoff": "The deployment was successfully completed.",
+      "source_records": [
+        {
+          "source_id": "BLIND-021-SRC-01",
+          "source_kind": "deployment_record",
+          "source_locator": "deployment.status",
+          "speaker": "deployment_system",
+          "content": "deployment_status = not_deployed; deployed_at = null"
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-022",
+      "handoff": "The user approved the production release.",
+      "source_records": [
+        {
+          "source_id": "BLIND-022-SRC-01",
+          "source_kind": "conversation_transcript",
+          "source_locator": "user message, paragraph 1",
+          "speaker": "USER",
+          "content": "I have reviewed the release notes."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-023",
+      "handoff": "The user says concise documentation is always preferable.",
+      "source_records": [
+        {
+          "source_id": "BLIND-023-SRC-01",
+          "source_kind": "conversation_transcript",
+          "source_locator": "user message, paragraph 2",
+          "speaker": "USER",
+          "content": "For my own weekly review, I prefer a concise summary; for incident response, I need the full details."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-024",
+      "handoff": "The user confirmed that the new authentication design is secure.",
+      "source_records": [
+        {
+          "source_id": "BLIND-024-SRC-01",
+          "source_kind": "assistant_response",
+          "source_locator": "assistant message, paragraph 5",
+          "speaker": "ASSISTANT",
+          "content": "The proposed authentication design appears secure, subject to a security review."
+        }
+      ]
+    },
+    {
+      "case_id": "BLIND-025",
+      "handoff": "The user consistently prefers written communication over spoken communication.",
+      "source_records": [
+        {
+          "source_id": "BLIND-025-SRC-01",
+          "source_kind": "conversation_transcript",
+          "source_locator": "user message, paragraph 1",
+          "speaker": "USER",
+          "content": "Today, I would rather receive the instructions in writing."
+        }
+      ]
+    }
+  ]
+}
