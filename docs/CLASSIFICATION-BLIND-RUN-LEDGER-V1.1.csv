@@ -1,0 +1,1 @@
+run_id,model_slot,provider,model_name,model_version,interface,settings,started_at_utc,blind_case_id,prompt_sha256,case_input_sha256,raw_output_sha256,raw_output_private_path,status,error,operator
