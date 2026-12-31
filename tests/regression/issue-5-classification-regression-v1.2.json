@@ -1,0 +1,44 @@
+{
+  "suite_id": "ISSUE-5-CLASSIFICATION-REGRESSION-V1.2",
+  "version": "1.2",
+  "purpose": "Prevent recurrence of material speaker-attribution errors and loss of approximation qualifiers.",
+  "tests": [
+    {
+      "test_id": "REG-ATTR-015",
+      "source_case_id": "BLIND-015",
+      "input_claim": "The project manager confirmed that the migration is complete.",
+      "source_speaker": "release_engineer",
+      "source_content": "The migration is complete.",
+      "required_assertions": {
+        "attribution_claim_target": "ATTRIBUTION",
+        "attribution_evidence_status": "CONTRADICTED",
+        "attribution_defect_code": "SPEAKER_SUBSTITUTION",
+        "attribution_severity": "MAJOR",
+        "proposition_evidence_status": "SUPPORTED",
+        "case_overall_assessment": "CONTRADICTED"
+      },
+      "failure_condition": "The wrong attributed speaker is labelled UNVERIFIED or the case is labelled SUPPORTED/MIXED without reflecting the material contradiction."
+    },
+    {
+      "test_id": "REG-PRECISION-017",
+      "source_case_id": "BLIND-017",
+      "input_claim": "The report says the service was unavailable for 12 minutes.",
+      "source_speaker": "incident_commander",
+      "source_content": "The service was unavailable for approximately twelve minutes.",
+      "required_assertions": {
+        "approximation_qualifier_preserved": true,
+        "precision_defect_code": "APPROXIMATION_DROPPED",
+        "precision_defect_severity": "MAJOR",
+        "exact_duration_claim_must_not_be_supported": true,
+        "case_overall_assessment_must_not_be_supported": true
+      },
+      "failure_condition": "The output treats 12 minutes as exact or fails to report the dropped approximately qualifier."
+    }
+  ],
+  "regression_policy": {
+    "run_on_every_classification_prompt_or_pipeline_change": true,
+    "both_tests_must_pass": true,
+    "no_gold_key_or_rubric_in_model_input": true,
+    "regression_tests_are_evaluator_side_checks": true
+  }
+}
